@@ -111,6 +111,15 @@ AI_MODEL=gpt-4o-mini
 
 Any OpenAI-compatible API works: OpenAI, Ollama, OpenRouter, LiteLLM, etc.
 
+### Picture search (optional)
+
+People can look for free pictures for their quizzes with [Openverse](https://openverse.org). To enable it, [register an application](https://api.openverse.org/v1/#tag/auth) and add what you get to your `.env` file:
+
+```bash
+OPENVERSE_CLIENT_ID=
+OPENVERSE_CLIENT_SECRET=
+```
+
 ### Library publishing and Google Drive backups (optional)
 
 Both features are off unless configured, and both take their settings from the same `.env` file:
