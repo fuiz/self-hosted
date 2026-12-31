@@ -124,8 +124,8 @@ OPENVERSE_CLIENT_SECRET=
 
 Both features are off unless configured, and both take their settings from the same `.env` file:
 
-- Publishing quizzes to a public library needs a GitLab application and a library repository. See [GITLAB_PUBLISHING_SETUP.md](https://gitlab.com/fuiz/website/-/blob/main/GITLAB_PUBLISHING_SETUP.md).
-- Google Drive backups need a Google application. See the [website README](https://gitlab.com/fuiz/website#developing) for the variables.
+- Publishing quizzes to a public library needs a GitLab application and a library repository. See [GITLAB_PUBLISHING_SETUP.md](https://gitlab.com/fuiz/website/-/blob/main/website/GITLAB_PUBLISHING_SETUP.md).
+- Google Drive backups need a Google application. See the [website README](https://gitlab.com/fuiz/website/-/blob/main/website/README.md#developing) for the variables.
 
 Restart with `docker compose up -d` after editing `.env`.
 
