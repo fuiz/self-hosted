@@ -22,16 +22,11 @@ services:
     env_file: .env
     environment:
       - PORT=3000
-      - CORKBOARD_URL=http://server:8080/api/images
-      - DATABASE_URL=/data/fuiz.db
-      - STORAGE_PATH=/data/storage
-      - KV_DATABASE_URL=/data/kv.db
+      - LIBRARY_URL=http://server:8080
     expose:
       - "3000"
-    volumes:
-      - web-data:/data
 
-  # Runs the games and holds their pictures
+  # Runs the games, holds their pictures, and has the library and backups
   server:
     image: registry.gitlab.com/fuiz/fuiz/fuiz-server:latest
     restart: unless-stopped
@@ -40,10 +35,14 @@ services:
       - FUIZ_HOSTNAME=0.0.0.0
       - FUIZ_PORT=8080
       - CORKBOARD_STORAGE_DIR=/data
+      - LIBRARY_DATABASE=/library/fuiz.db
+      - LIBRARY_STORAGE_DIR=/library/storage
     expose:
       - "8080"
     volumes:
       - corkboard-data:/data
+      # Named after the website, which had the library before
+      - web-data:/library
 
 volumes:
   caddy-data:

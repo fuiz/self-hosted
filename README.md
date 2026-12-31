@@ -124,8 +124,8 @@ OPENVERSE_CLIENT_SECRET=
 
 Both features are off unless configured, and both take their settings from the same `.env` file:
 
-- Publishing quizzes to a public library needs a GitLab application and a library repository. See [GITLAB_PUBLISHING_SETUP.md](https://gitlab.com/fuiz/fuiz/-/blob/main/website/GITLAB_PUBLISHING_SETUP.md).
-- Google Drive backups need a Google application. See the [website README](https://gitlab.com/fuiz/fuiz/-/blob/main/website/README.md#developing) for the variables.
+- Publishing quizzes to a public library needs a GitLab application and a library repository. See [how to set that up](https://gitlab.com/fuiz/fuiz/-/blob/main/server/library/README.md#publishing).
+- Google Drive backups need a Google application. See [how to set that up](https://gitlab.com/fuiz/fuiz/-/blob/main/server/standalone/README.md#backup).
 
 Restart with `docker compose up -d` after editing `.env`.
 
@@ -173,13 +173,13 @@ The stack consists of three services:
 | Service         | Description                                                       |
 | --------------- | ----------------------------------------------------------------- |
 | **caddy**       | Reverse proxy with automatic HTTPS via Let's Encrypt              |
-| **web**         | SvelteKit frontend (uses SQLite and local filesystem for storage) |
-| **server**      | Runs the games and holds their pictures (Rust/actix-web)          |
+| **web**         | SvelteKit frontend                                                |
+| **server**      | Runs the games, holds their pictures, and has the library and backups (Rust/actix-web) |
 
 Caddy routes requests as follows:
 
-- `/api/game/*` and `/api/images/*` to server
-- Everything else to web, including the rest of `/api`
+- `/api/game`, `/api/images`, `/api/library`, `/api/pictures`, `/api/git`, `/api/share` and `/api/gdrive` to server
+- Everything else to web
 
 ### Local image builds
 
@@ -201,7 +201,7 @@ Persistent data lives in Docker volumes:
 
 | Volume           | Contents                                      |
 | ---------------- | --------------------------------------------- |
-| `web-data`       | SQLite database, KV store, and uploaded media |
+| `web-data`       | The library, and what share links lead to     |
 | `corkboard-data` | Pictures of games, kept for a day             |
 | `caddy-data`     | TLS certificates                              |
 | `caddy-config`   | Caddy configuration state                     |

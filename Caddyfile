@@ -1,8 +1,11 @@
 {$FUIZ_DOMAIN:localhost} {
-	# Live games (includes WebSocket upgrades) and their pictures
-	@server path /api/game/* /api/images/*
+	# Live games (includes WebSocket upgrades), their pictures, the library and backups
+	@server path /api/game/* /api/images/* /api/library/* /api/pictures /api/pictures/* /api/git/* /api/share /api/share/* /api/gdrive/*
 	handle @server {
-		reverse_proxy server:8080
+		reverse_proxy server:8080 {
+			# How far publishing is shows as it happens
+			flush_interval -1
+		}
 	}
 
 	# Where those were before, for an .env file made back then
@@ -15,7 +18,7 @@
 		reverse_proxy server:8080
 	}
 
-	# Everything else, which includes the rest of /api
+	# Everything else
 	handle {
 		reverse_proxy web:3000
 	}
