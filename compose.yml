@@ -18,7 +18,7 @@ services:
 
   # SvelteKit frontend
   web:
-    image: registry.gitlab.com/fuiz/website:latest
+    image: registry.gitlab.com/fuiz/fuiz/website:latest
     restart: unless-stopped
     env_file: .env
     environment:
@@ -33,7 +33,7 @@ services:
 
   # Game server (actix-web)
   game-server:
-    image: registry.gitlab.com/fuiz/game-backend/fuiz-server:latest
+    image: registry.gitlab.com/fuiz/fuiz/fuiz-server:latest
     restart: unless-stopped
     env_file: .env
     environment:
@@ -44,7 +44,7 @@ services:
 
   # Image storage server (actix-web)
   corkboard:
-    image: registry.gitlab.com/fuiz/game-backend/corkboard-server:latest
+    image: registry.gitlab.com/fuiz/fuiz/corkboard-server:latest
     restart: unless-stopped
     env_file: .env
     environment:

@@ -124,8 +124,8 @@ OPENVERSE_CLIENT_SECRET=
 
 Both features are off unless configured, and both take their settings from the same `.env` file:
 
-- Publishing quizzes to a public library needs a GitLab application and a library repository. See [GITLAB_PUBLISHING_SETUP.md](https://gitlab.com/fuiz/website/-/blob/main/website/GITLAB_PUBLISHING_SETUP.md).
-- Google Drive backups need a Google application. See the [website README](https://gitlab.com/fuiz/website/-/blob/main/website/README.md#developing) for the variables.
+- Publishing quizzes to a public library needs a GitLab application and a library repository. See [GITLAB_PUBLISHING_SETUP.md](https://gitlab.com/fuiz/fuiz/-/blob/main/website/GITLAB_PUBLISHING_SETUP.md).
+- Google Drive backups need a Google application. See the [website README](https://gitlab.com/fuiz/fuiz/-/blob/main/website/README.md#developing) for the variables.
 
 Restart with `docker compose up -d` after editing `.env`.
 
@@ -151,6 +151,15 @@ Then pull all the latest images and restart:
 docker compose pull
 docker compose up -d
 ```
+
+> [!IMPORTANT]
+> The images moved on 31 December 2026, and the old addresses no longer work. If `docker compose pull` says access is denied, run `git pull` first. If you have your own `compose.yml`, change the addresses in it:
+>
+> | Before                                                    | Now                                               |
+> | --------------------------------------------------------- | ------------------------------------------------- |
+> | `registry.gitlab.com/fuiz/website`                        | `registry.gitlab.com/fuiz/fuiz/website`           |
+> | `registry.gitlab.com/fuiz/game-backend/fuiz-server`       | `registry.gitlab.com/fuiz/fuiz/fuiz-server`       |
+> | `registry.gitlab.com/fuiz/game-backend/corkboard-server`  | `registry.gitlab.com/fuiz/fuiz/corkboard-server`  |
 
 ## Additional Notes
 
