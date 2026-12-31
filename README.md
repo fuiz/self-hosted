@@ -176,9 +176,9 @@ The stack consists of four services:
 
 Caddy routes requests as follows:
 
-- `/api/*` to game-server
-- `/corkboard/*` to corkboard
-- Everything else to web
+- `/api/game/*` to game-server
+- `/api/images/*` to corkboard
+- Everything else to web, including the rest of `/api`
 
 ### Local image builds
 

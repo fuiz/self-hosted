@@ -23,6 +23,7 @@ services:
     env_file: .env
     environment:
       - PORT=3000
+      - CORKBOARD_URL=http://corkboard:5040
       - DATABASE_URL=/data/fuiz.db
       - STORAGE_PATH=/data/storage
       - KV_DATABASE_URL=/data/kv.db

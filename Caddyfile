@@ -1,17 +1,25 @@
 {$FUIZ_DOMAIN:localhost} {
-	# Game server API (includes WebSocket upgrades)
-	handle /api/* {
-		uri strip_prefix /api
+	# Live games (includes WebSocket upgrades)
+	handle_path /api/game/* {
 		reverse_proxy game-server:8080
 	}
 
-	# Image storage
-	handle /corkboard/* {
-		uri strip_prefix /corkboard
+	# Pictures in games
+	handle_path /api/images/* {
 		reverse_proxy corkboard:5040
 	}
 
-	# Frontend (fallback)
+	# Where those were before, for an .env file made back then
+	@old-game path /api/add /api/alive/* /api/watch/*
+	handle @old-game {
+		uri strip_prefix /api
+		reverse_proxy game-server:8080
+	}
+	handle_path /corkboard/* {
+		reverse_proxy corkboard:5040
+	}
+
+	# Everything else, which includes the rest of /api
 	handle {
 		reverse_proxy web:3000
 	}
