@@ -2,7 +2,7 @@
 
 Self-hosting [Fuiz](https://fuiz.org) using Docker.
 
-This repository contains configurations and instructions for deploying a full Fuiz instance, including the web frontend, game server, and image storage server.
+This repository contains configurations and instructions for deploying a full Fuiz instance, including the web frontend and the server that runs the games.
 
 > [!NOTE]
 > This guide is inspired by [Stoat's self-hosted setup](https://github.com/stoatchat/self-hosted).
@@ -149,8 +149,11 @@ Then pull all the latest images and restart:
 
 ```bash
 docker compose pull
-docker compose up -d
+docker compose up -d --remove-orphans
+docker compose restart caddy
 ```
+
+The last one has Caddy read its configuration again. `--remove-orphans` stops services that are no longer used. The game server and the image server became one on 31 December 2026, called `server`.
 
 > [!IMPORTANT]
 > The images moved on 31 December 2026, and the old addresses no longer work. If `docker compose pull` says access is denied, run `git pull` first. If you have your own `compose.yml`, change the addresses in it:
@@ -165,19 +168,17 @@ docker compose up -d
 
 ### Architecture
 
-The stack consists of four services:
+The stack consists of three services:
 
 | Service         | Description                                                       |
 | --------------- | ----------------------------------------------------------------- |
 | **caddy**       | Reverse proxy with automatic HTTPS via Let's Encrypt              |
 | **web**         | SvelteKit frontend (uses SQLite and local filesystem for storage) |
-| **game-server** | Game backend (Rust/actix-web)                                     |
-| **corkboard**   | Image storage server (filesystem-backed with in-memory cache)     |
+| **server**      | Runs the games and holds their pictures (Rust/actix-web)          |
 
 Caddy routes requests as follows:
 
-- `/api/game/*` to game-server
-- `/api/images/*` to corkboard
+- `/api/game/*` and `/api/images/*` to server
 - Everything else to web, including the rest of `/api`
 
 ### Local image builds
@@ -188,10 +189,8 @@ For development or testing with locally built images, edit `compose.override.yml
 services:
   web:
     image: fuiz-web:test
-  game-server:
+  server:
     image: fuiz-server:test
-  corkboard:
-    image: fuiz-corkboard:test
 ```
 
 Docker Compose automatically picks up `compose.override.yml` alongside `compose.yml`.
@@ -203,7 +202,7 @@ Persistent data lives in Docker volumes:
 | Volume           | Contents                                      |
 | ---------------- | --------------------------------------------- |
 | `web-data`       | SQLite database, KV store, and uploaded media |
-| `corkboard-data` | Images stored by the corkboard service        |
+| `corkboard-data` | Pictures of games, kept for a day             |
 | `caddy-data`     | TLS certificates                              |
 | `caddy-config`   | Caddy configuration state                     |
 

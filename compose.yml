@@ -13,8 +13,7 @@ services:
     env_file: .env
     depends_on:
       - web
-      - game-server
-      - corkboard
+      - server
 
   # SvelteKit frontend
   web:
@@ -23,7 +22,7 @@ services:
     env_file: .env
     environment:
       - PORT=3000
-      - CORKBOARD_URL=http://corkboard:5040
+      - CORKBOARD_URL=http://server:8080/api/images
       - DATABASE_URL=/data/fuiz.db
       - STORAGE_PATH=/data/storage
       - KV_DATABASE_URL=/data/kv.db
@@ -32,28 +31,17 @@ services:
     volumes:
       - web-data:/data
 
-  # Game server (actix-web)
-  game-server:
+  # Runs the games and holds their pictures
+  server:
     image: registry.gitlab.com/fuiz/fuiz/fuiz-server:latest
     restart: unless-stopped
     env_file: .env
     environment:
       - FUIZ_HOSTNAME=0.0.0.0
       - FUIZ_PORT=8080
-    expose:
-      - "8080"
-
-  # Image storage server (actix-web)
-  corkboard:
-    image: registry.gitlab.com/fuiz/fuiz/corkboard-server:latest
-    restart: unless-stopped
-    env_file: .env
-    environment:
-      - CORKBOARD_HOSTNAME=0.0.0.0
-      - CORKBOARD_PORT=5040
       - CORKBOARD_STORAGE_DIR=/data
     expose:
-      - "5040"
+      - "8080"
     volumes:
       - corkboard-data:/data
 

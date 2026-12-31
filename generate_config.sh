@@ -58,11 +58,8 @@ ORIGIN=$FULL_URL
 PUBLIC_DISPLAY_PLAY_URL=$DISPLAY_URL
 PUBLIC_PLAY_URL=$FULL_URL
 
-# Game server CORS
+# The websites that may use the server
 FUIZ_ALLOWED_ORIGINS=["$FULL_URL"]
-
-# Corkboard CORS
-CORKBOARD_ALLOWED_ORIGINS=["$FULL_URL"]
 
 # AI configuration (optional)
 # Uncomment and configure to enable AI-powered tag derivation for library quizzes
